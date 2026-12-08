@@ -1,0 +1,12 @@
+---
+import JobLists from "@components/experiences/job-lists.astro";
+import { pillClass } from "@components/ui/styles";
+import CopyLayout from "@layouts/CopyLayout.astro";
+---
+
+<CopyLayout copy="internships">
+  <JobLists collection="internshipLists" />
+  <a slot="closing" href="/contact/suggestions/" class={pillClass.primary}
+    >Suggestions form</a
+  >
+</CopyLayout>

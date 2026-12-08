@@ -1,0 +1,11 @@
+---
+import EventOrgList from "@components/experiences/event-org-list.astro";
+import CopySection from "@components/ui/copy-section.astro";
+import CopyLayout from "@layouts/CopyLayout.astro";
+---
+
+<CopyLayout copy="conferences">
+  <CopySection copy="conferences-canadian">
+    <EventOrgList collection="conferences" />
+  </CopySection>
+</CopyLayout>

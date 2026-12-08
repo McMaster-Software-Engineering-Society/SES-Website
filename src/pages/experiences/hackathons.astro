@@ -1,0 +1,16 @@
+---
+import EventOrgList from "@components/experiences/event-org-list.astro";
+import MlhLink from "@components/experiences/mlh-link";
+import CopySection from "@components/ui/copy-section.astro";
+import CopyLayout from "@layouts/CopyLayout.astro";
+---
+
+<CopyLayout copy="hackathons">
+  <CopySection copy="hackathons-mcmaster">
+    <EventOrgList collection="mcmasterHackathons" />
+  </CopySection>
+  <CopySection copy="hackathons-external">
+    <EventOrgList collection="externalHackathons" />
+  </CopySection>
+  <MlhLink slot="closing" client:idle />
+</CopyLayout>

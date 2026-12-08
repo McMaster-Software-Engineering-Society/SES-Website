@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from "astro:content";
+import SocialLinks from "@components/ui/social-links.astro";
+import { headingClass } from "@components/ui/styles";
+
+export interface Props {
+  club: CollectionEntry<"technicalTeams">["data"];
+}
+
+const { name, description, image, socials } = Astro.props.club;
+---
+
+<li class="flex flex-col gap-3 rounded-card border border-rule p-5">
+  <div class="flex items-center gap-4">
+    <img
+      src={image.src}
+      alt={image.alt}
+      loading="lazy"
+      class="size-14 shrink-0 rounded-xl bg-paper object-contain"
+    />
+    <h3 class={`${headingClass} text-lg`}>{name}</h3>
+  </div>
+  <p class="grow text-sm text-ink-muted">{description}</p>
+  <div class="-ml-3">
+    <SocialLinks name={name} socials={socials} align="start" />
+  </div>
+</li>
