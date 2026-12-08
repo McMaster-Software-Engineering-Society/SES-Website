@@ -1,0 +1,41 @@
+---
+import { getCollection } from "astro:content";
+import CardGrid from "@components/ui/card-grid.astro";
+import PageCard from "@components/ui/page-card.astro";
+import CopySection from "@components/ui/copy-section.astro";
+import { focusClass } from "@components/ui/styles";
+
+const sponsors = await getCollection("pastSponsors");
+---
+
+{
+  sponsors.length > 0 && (
+    <PageCard>
+      <CopySection copy="sponsorship-past">
+        <CardGrid>
+          {sponsors.map(({ data }) => (
+            <li>
+              <a
+                href={data.link}
+                target="_blank"
+                rel="noopener"
+                class:list={[
+                  "flex h-28 items-center justify-center rounded-card border border-rule p-5 hover:border-maroon",
+                  // shortcut: any backgroundColour gets the dark tile, since colours
+                  // must come from tokens; add a token if a logo needs a different one.
+                  data.logo.backgroundColour ? "bg-ink" : "bg-white",
+                  focusClass,
+                ]}>
+                <img
+                  src={data.logo.src}
+                  alt={data.logo.alt}
+                  class="max-h-full max-w-full object-contain"
+                />
+              </a>
+            </li>
+          ))}
+        </CardGrid>
+      </CopySection>
+    </PageCard>
+  )
+}

@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ContactCard from "@components/ui/contact-card.astro";
+import CopySection from "@components/ui/copy-section.astro";
+import PageCard from "@components/ui/page-card.astro";
+
+export interface Props {
+  copy: CollectionEntry<"pageCopy">["slug"];
+}
+---
+
+<div id="contact">
+  <PageCard>
+    <CopySection copy={Astro.props.copy}>
+      <ContactCard />
+    </CopySection>
+  </PageCard>
+</div>

@@ -1,118 +1,40 @@
-import { Button, Input, Textarea } from "@nextui-org/react";
-import { useState } from "react";
+import type { FormEvent } from "react";
+import { headingClass, pillClass } from "@components/ui/styles";
+import type { GoogleFormConfig } from "types/google-form";
+import { buildFormUrl } from "@utils/google-form";
+import FormField from "./form-field";
 
-export type Question = {
-  id: string;
-  label: string;
-  type: "text" | "email" | "number";
-  variant: "short" | "long";
-  placeholder: string;
-  isRequired?: boolean;
-};
+type Props = { form: GoogleFormConfig };
 
-type GoogleFormProps = {
-  title: string;
-  questions: Question[];
-  googleFormId: string;
-  googleFormEntryIds: { [key: string]: string };
-};
-
-export default function GoogleForm({
-  title,
-  googleFormId,
-  questions,
-  googleFormEntryIds,
-}: Readonly<GoogleFormProps>) {
-  const [formState, setFormState] = useState<{ [key: string]: string }>({});
-  const [submitAttempted, setSubmitAttempted] = useState(false);
-
-  const handleChange = (id: string, value: string) => {
-    setFormState((prev) => ({ ...prev, [id]: value }));
-  };
-
-  const getHref = () => {
-    const queryParams = new URLSearchParams();
-    for (const question of questions) {
-      const entryId = googleFormEntryIds[question.id];
-      if (entryId) {
-        queryParams.append(`entry.${entryId}`, formState[question.id] || "");
-      }
-    }
-
-    return `${getGoogleFormLink()}?${queryParams.toString()}`;
-  };
-
-  const getGoogleFormLink = () => {
-    return `https://docs.google.com/forms/d/e/${googleFormId}/viewform`;
-  };
-
-  const validateEmail = (value) =>
-    value.match(/^[A-Z0-9._%+-]+@[A-Z0-9.-]+.[A-Z]{2,4}$/i);
-
-  const isQuestionInvalid = (question: Question): boolean => {
-    const value = formState[question.id];
-
-    if (question.isRequired && !value) return true;
-
-    if (question.type === "email" && value) {
-      return !validateEmail(value);
-    }
-    return false;
-  };
-
-  const isFormInvalid = () => {
-    const invalid = questions.some((question) => isQuestionInvalid(question));
-    return invalid;
+export default function GoogleForm({ form }: Readonly<Props>) {
+  // The browser checks required fields and emails before this runs.
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const answers = Object.fromEntries(
+      [...new FormData(event.currentTarget)].map(([key, value]) => [
+        key,
+        String(value),
+      ]),
+    );
+    window.open(buildFormUrl(form, answers), "_blank", "noopener");
   };
 
   return (
-    <div className="flex flex-col max-w-screen-sm mx-auto mb-8">
-      <h2 className="text-center font-semibold">{title}</h2>
-      <div className="flex flex-col gap-y-6">
-        {questions.map((question) => {
-          if (question.variant === "short")
-            return (
-              <Input
-                key={question.id}
-                type={question.type}
-                label={question.label}
-                labelPlacement="outside"
-                placeholder={question.placeholder}
-                value={formState[question.id]}
-                isInvalid={submitAttempted && isQuestionInvalid(question)}
-                isRequired={question.isRequired}
-                onValueChange={(value) => handleChange(question.id, value)}
-              />
-            );
-          else if (question.variant === "long")
-            return (
-              <Textarea
-                key={question.id}
-                label={question.label}
-                labelPlacement="outside"
-                placeholder={question.placeholder}
-                value={formState[question.id]}
-                isInvalid={submitAttempted && isQuestionInvalid(question)}
-                isRequired={question.isRequired}
-                onValueChange={(value) => handleChange(question.id, value)}
-              />
-            );
-        })}
-        <div className="submit-button w-full text-center">
-          <a
-            href={isFormInvalid() ? undefined : getHref()}
-            target="_blank"
-            rel="noopener noreferrer">
-            <Button
-              onClick={() => {
-                setSubmitAttempted(true);
-              }}
-              className="w-full">
-              Submit
-            </Button>
-          </a>
-        </div>
+    <form
+      onSubmit={submit}
+      className="flex max-w-2xl flex-col gap-6 border-t border-rule-soft pt-6">
+      <h2 className={`${headingClass} text-2xl`}>{form.title}</h2>
+      {form.questions.map((question) => (
+        <FormField key={question.entryId} question={question} />
+      ))}
+      <div className="flex flex-wrap items-center gap-4">
+        <button type="submit" className={pillClass.primary}>
+          Submit
+        </button>
+        <p className="text-sm text-ink-muted">
+          Opens Google Forms in a new tab, where you send it.
+        </p>
       </div>
-    </div>
+    </form>
   );
 }
