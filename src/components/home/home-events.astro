@@ -1,0 +1,10 @@
+---
+import { getSiteEvents } from "@utils/event-data";
+import HomeHero from "./home-hero";
+import NextEvent from "./next-event";
+
+const events = await getSiteEvents();
+---
+
+<HomeHero events={events} client:idle />
+<NextEvent events={events} client:idle />

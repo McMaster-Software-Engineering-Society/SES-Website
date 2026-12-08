@@ -1,0 +1,20 @@
+---
+import { containerClass } from "@components/ui/styles";
+import { fetchOutlines } from "@utils/past-outlines";
+import CareersCard from "./careers-card.astro";
+import ConcernStrip from "./concern-strip.astro";
+import CoursesCard from "./courses-card";
+import GuidesCard from "./guides-card.astro";
+
+// The browser only needs the list, not every preview image path.
+const courses = fetchOutlines().map((course) => ({ ...course, pngPaths: [] }));
+---
+
+<div class={containerClass}>
+  <div class="mt-7 grid gap-5 lg:grid-cols-3">
+    <CoursesCard courses={courses} client:visible />
+    <GuidesCard />
+    <CareersCard />
+  </div>
+  <ConcernStrip />
+</div>

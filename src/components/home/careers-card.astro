@@ -1,0 +1,23 @@
+---
+import { getCollection } from "astro:content";
+import HubCard from "@components/ui/hub-card";
+
+const internships = await getCollection("internshipLists");
+const newGrad = await getCollection("newGradLists");
+const lists = [...internships, ...newGrad].filter((list) => list.data.featured);
+---
+
+<HubCard
+  title="Careers"
+  rows={lists.map((list) => ({
+    href: list.data.link,
+    title: list.data.title,
+    detail: list.data.author,
+  }))}
+  links={[
+    {
+      href: "/experiences/internships/",
+      label: `All ${internships.length + newGrad.length} job lists`,
+    },
+  ]}
+/>

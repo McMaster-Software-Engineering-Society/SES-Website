@@ -1,0 +1,21 @@
+---
+import HubCard from "@components/ui/hub-card";
+import { submitBlogForm } from "data/forms";
+import { getPublishedPosts } from "@utils/blog-data";
+
+const allPosts = await getPublishedPosts();
+const posts = allPosts.slice(0, 4);
+---
+
+<HubCard
+  title="Guides"
+  rows={posts.map((post) => ({
+    href: `/blog/${post.slug}/`,
+    title: post.data.title,
+    detail: post.data.author,
+  }))}
+  links={[
+    { href: "/blog/", label: `All ${allPosts.length} posts` },
+    { href: submitBlogForm, label: "Write one" },
+  ]}
+/>
