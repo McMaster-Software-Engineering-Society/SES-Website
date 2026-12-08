@@ -1,0 +1,26 @@
+---
+import BaseHead from "@components/chrome/base-head.astro";
+import SiteFooter from "@components/chrome/site-footer.astro";
+import SiteHeader from "@components/chrome/site-header.astro";
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/jetbrains-mono";
+import brand from "data/brand.json";
+
+export interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="bg-paper">
+  <BaseHead title={title} themeColor={brand.maroon} />
+  <body class="flex min-h-screen flex-col font-archivo text-ink">
+    <SiteHeader />
+    <main class="grow">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

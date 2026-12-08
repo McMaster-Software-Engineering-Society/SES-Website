@@ -1,0 +1,49 @@
+---
+import { SEO } from "astro-seo";
+
+export interface Props {
+  title: string;
+  themeColor: string;
+}
+
+const { title, themeColor } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
+const image = new URL("/opengraph.jpg", Astro.site).toString();
+const fullTitle = title ? `${title} | SES` : "McMaster SES";
+---
+
+<head>
+  <base href="/" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#a6192e" />
+  <meta name="msapplication-TileColor" content="#b91d47" />
+  <meta name="theme-color" content={themeColor} />
+  <meta name="generator" content={Astro.generator} />
+
+  <!-- Google tag (gtag.js) -->
+  <script
+    is:inline
+    src="https://www.googletagmanager.com/gtag/js?id=G-976222T4KG"></script>
+  <script is:inline src="/gtag.js"></script>
+
+  <SEO
+    title={fullTitle}
+    description="Official website for McMaster Software Engineering Society."
+    canonical={canonicalURL}
+    openGraph={{
+      basic: {
+        url: canonicalURL,
+        type: "website",
+        title: "McMaster Software Engineering Society",
+        image,
+      },
+      image: { alt: "McMaster SES Homepage Screenshot" },
+    }}
+  />
+  <slot />
+</head>

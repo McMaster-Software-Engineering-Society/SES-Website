@@ -1,0 +1,29 @@
+---
+import {
+  bandClass,
+  containerClass,
+  pillClass,
+  summaryClass,
+} from "@components/ui/styles";
+import NavLinks from "./nav-links.astro";
+import Wordmark from "./wordmark.astro";
+---
+
+<header class={bandClass}>
+  <div
+    class={`${containerClass} flex flex-wrap items-center justify-between gap-x-8 py-3 lg:justify-start`}>
+    <Wordmark />
+    <nav aria-label="Main" class="hidden lg:block">
+      <NavLinks class="flex gap-1" />
+    </nav>
+    <details class="group lg:hidden">
+      <summary class={`${pillClass.ghost} ${summaryClass}`}>
+        <span class="group-open:hidden">Menu</span>
+        <span class="hidden group-open:inline">Close</span>
+      </summary>
+      <nav aria-label="Main" class="absolute inset-x-0 z-20 bg-maroon-dark">
+        <NavLinks class={`${containerClass} flex flex-col py-2`} />
+      </nav>
+    </details>
+  </div>
+</header>

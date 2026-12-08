@@ -1,0 +1,38 @@
+---
+import {
+  containerClass,
+  focusClass,
+  headingClass,
+} from "@components/ui/styles";
+import { footerLinks } from "data/navigation";
+import { email } from "data/social-media";
+---
+
+<footer class="mt-16 overflow-hidden bg-ink text-white">
+  <div class={`${containerClass} flex flex-col gap-4 pt-10 lg:flex-row`}>
+    <p class="text-sm lg:w-1/2">
+      McMaster Software Engineering Society ·
+      <a href={`mailto:${email}`} class={`inline-block underline ${focusClass}`}
+        >{email}</a
+      >
+    </p>
+    <ul class="flex flex-wrap gap-x-5 lg:w-1/2 lg:justify-end">
+      {
+        footerLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class={`flex min-h-11 items-center text-sm hover:text-gold ${focusClass}`}>
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <p
+    aria-hidden="true"
+    class={`${containerClass} ${headingClass} -mb-8 mt-8 select-none text-watermark text-white/10`}>
+    SES
+  </p>
+</footer>
