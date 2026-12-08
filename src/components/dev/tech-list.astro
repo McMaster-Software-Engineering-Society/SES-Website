@@ -1,0 +1,34 @@
+---
+import CardGrid from "@components/ui/card-grid.astro";
+import { focusClass, headingClass } from "@components/ui/styles";
+import { technologies, templateCredit } from "data/dev";
+---
+
+<CardGrid>
+  {
+    technologies.map(({ name, icon: Icon, description, href }) => (
+      <li>
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener"
+          class={`group flex h-full flex-col gap-2 rounded-card border border-rule p-5 hover:border-maroon ${focusClass}`}>
+          <span
+            class={`${headingClass} flex items-center gap-2 text-lg text-maroon`}>
+            <Icon />
+            <span class="group-hover:underline">{name}</span>
+          </span>
+          <span class="text-sm text-ink-muted">{description}</span>
+        </a>
+      </li>
+    ))
+  }
+</CardGrid>
+<p class="mt-4 text-sm text-ink-muted">
+  Started from a template by <a
+    href={templateCredit.href}
+    target="_blank"
+    rel="noopener"
+    class="font-bold text-maroon-link underline">{templateCredit.name}</a
+  >.
+</p>
