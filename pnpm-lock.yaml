@@ -19,12 +19,18 @@ importers:
       "@astrojs/tailwind":
         specifier: ^5.1.2
         version: 5.1.2(astro@4.16.12(@types/node@20.12.12)(rollup@4.24.2)(typescript@5.4.5))(tailwindcss@3.4.3)
+      "@fontsource-variable/archivo":
+        specifier: ^5.3.1
+        version: 5.3.1
       "@fontsource-variable/bricolage-grotesque":
         specifier: ^5.0.6
         version: 5.0.6
       "@fontsource-variable/inter":
         specifier: ^5.0.18
         version: 5.0.18
+      "@fontsource-variable/jetbrains-mono":
+        specifier: ^5.3.1
+        version: 5.3.1
       "@iconify-json/bx":
         specifier: ^1.1.10
         version: 1.1.10
@@ -939,6 +945,12 @@ packages:
       }
     engines: { node: ^18.18.0 || ^20.9.0 || >=21.1.0 }
 
+  "@fontsource-variable/archivo@5.3.1":
+    resolution:
+      {
+        integrity: sha512-kslyKExv7f1/M2puYDcNKh7cqWIBkkjKguP4cX2luuXuAW4Ogzz9DFvm6g8p92sozdTBUaxum0KNyrLvZt+DYg==,
+      }
+
   "@fontsource-variable/bricolage-grotesque@5.0.6":
     resolution:
       {
@@ -949,6 +961,12 @@ packages:
     resolution:
       {
         integrity: sha512-rJzSrtJ3b7djiGFvRuTe6stDfbYJGhdQSfn2SI2WfXviee7Er0yKAHE5u7FU7OWVQQQ1x3+cxdmx9NdiAkcrcA==,
+      }
+
+  "@fontsource-variable/jetbrains-mono@5.3.1":
+    resolution:
+      {
+        integrity: sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg==,
       }
 
   "@formatjs/ecma402-abstract@2.0.0":
@@ -8617,9 +8635,13 @@ snapshots:
 
   "@eslint/object-schema@2.1.3": {}
 
+  "@fontsource-variable/archivo@5.3.1": {}
+
   "@fontsource-variable/bricolage-grotesque@5.0.6": {}
 
   "@fontsource-variable/inter@5.0.18": {}
+
+  "@fontsource-variable/jetbrains-mono@5.3.1": {}
 
   "@formatjs/ecma402-abstract@2.0.0":
     dependencies:
