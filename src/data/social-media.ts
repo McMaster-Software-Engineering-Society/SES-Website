@@ -3,7 +3,7 @@ import { FaFacebook } from "@react-icons/all-files/fa/FaFacebook";
 import { FaXTwitter } from "@react-icons/all-files/fa6/FaXTwitter";
 import { IoMailOutline } from "@react-icons/all-files/io5/IoMailOutline";
 import { SiLinktree } from "@react-icons/all-files/si/SiLinktree";
-import type { ReactNode } from "react";
+import type { IconType } from "@react-icons/all-files/lib";
 
 export const website = "https://ses.eng.mcmaster.ca/";
 export const shortWebsite = "ses.eng.mcmaster.ca";
@@ -12,7 +12,7 @@ export const mcmasterGoogleMaps = "https://maps.app.goo.gl/eeXMBnELVbtoj94M9";
 
 export const socialMedia: {
   platform: string;
-  icon: ReactNode;
+  icon: IconType;
   url: string;
 }[] = [
   {
