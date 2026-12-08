@@ -1,0 +1,38 @@
+---
+import { linkClass } from "@components/ui/styles";
+import type { SiteEvent } from "types/site-event";
+import { formatDay } from "@utils/dates";
+import { formatEventTime } from "@utils/events";
+
+export interface Props {
+  event: SiteEvent;
+  mapsLink?: string;
+}
+
+const { event, mapsLink } = Astro.props;
+const facts = [
+  { label: "Date", value: formatDay(event.start, { dateStyle: "full" }) },
+  { label: "Time", value: formatEventTime(event) },
+  { label: "Where", value: event.location, href: mapsLink },
+  { label: "Price", value: event.price },
+].filter((fact) => fact.value);
+---
+
+<dl class="grid gap-x-6 gap-y-3 sm:grid-cols-[auto_1fr]">
+  {
+    facts.map(({ label, value, href }) => (
+      <>
+        <dt class="font-code text-xs uppercase text-maroon-link">{label}</dt>
+        <dd class="-mt-2 sm:mt-0">
+          {href ? (
+            <a href={href} target="_blank" rel="noopener" class={linkClass}>
+              {value} · Google Maps
+            </a>
+          ) : (
+            value
+          )}
+        </dd>
+      </>
+    ))
+  }
+</dl>
