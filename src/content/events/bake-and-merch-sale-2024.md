@@ -1,4 +1,5 @@
 ---
+kind: "social"
 title: "Bake & Merch Sale"
 startDateTime: "2024-01-22 10:00"
 endDateTime: "2024-01-26 16:00"

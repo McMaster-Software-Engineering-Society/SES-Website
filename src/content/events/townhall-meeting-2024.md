@@ -1,4 +1,5 @@
 ---
+kind: "academic"
 title: "Software Engineering Town Hall Meeting"
 startDateTime: "2024-01-31 18:30"
 location: "ITB 137"

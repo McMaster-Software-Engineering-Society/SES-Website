@@ -1,4 +1,5 @@
 ---
+kind: "industry"
 title: "Co-op Panel"
 startDateTime: "2023-11-22 18:30"
 endDateTime: "2023-11-22 20:00"

@@ -1,4 +1,6 @@
 ---
+kind: "social"
+price: "$35"
 title: "Korean BBQ Night"
 startDateTime: "2024-11-20 17:00"
 endDateTime: "2024-11-20 19:00"

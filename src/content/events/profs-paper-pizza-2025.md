@@ -1,4 +1,5 @@
 ---
+kind: "academic"
 title: "P³ Profs, Paper, and Pizza"
 startDateTime: "2025-02-26 17:30"
 endDateTime: "2025-02-26 19:30"

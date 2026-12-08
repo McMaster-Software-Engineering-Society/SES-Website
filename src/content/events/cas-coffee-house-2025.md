@@ -1,4 +1,5 @@
 ---
+kind: "social"
 title: "CAS Coffee House"
 startDateTime: "2025-03-26 19:00"
 endDateTime: "2025-03-26 21:00"

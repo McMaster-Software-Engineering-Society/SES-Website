@@ -1,4 +1,5 @@
 ---
+kind: "social"
 title: "Bowling Night"
 startDateTime: "2024-09-25 18:45"
 endDateTime: "2024-09-25 21:00"
