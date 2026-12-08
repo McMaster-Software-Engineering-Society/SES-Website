@@ -1,0 +1,16 @@
+---
+import { getEntry, type CollectionEntry } from "astro:content";
+import CopyBody from "./copy-body.astro";
+import SectionBlock from "./section-block.astro";
+
+export interface Props {
+  copy: CollectionEntry<"pageCopy">["slug"];
+}
+
+const entry = await getEntry("pageCopy", Astro.props.copy);
+---
+
+<SectionBlock title={entry.data.title}>
+  <CopyBody entry={entry} />
+  <slot />
+</SectionBlock>
