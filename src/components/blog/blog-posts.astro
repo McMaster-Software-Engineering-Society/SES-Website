@@ -1,0 +1,8 @@
+---
+import { getPublishedPosts, toBlogCard } from "@utils/blog-data";
+import BlogExplorer from "./blog-explorer";
+
+const posts = (await getPublishedPosts()).map(toBlogCard);
+---
+
+<BlogExplorer posts={posts} client:visible />
