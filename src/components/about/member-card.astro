@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from "astro:content";
+import SocialLinks from "@components/ui/social-links.astro";
+import { headingClass } from "@components/ui/styles";
+
+export interface Props {
+  member: CollectionEntry<"profileCards">;
+}
+
+const { name, title, program, level, image, socials } = Astro.props.member.data;
+const initials = name
+  .split(" ")
+  .map((word) => word[0])
+  .join("");
+const study = [program, level && `Level ${level}`].filter(Boolean).join(" · ");
+---
+
+<li
+  class="flex flex-col items-center rounded-card border border-rule p-2 text-center sm:p-4">
+  {
+    image && !image.includes("default-profile") ? (
+      <img
+        src={image}
+        alt=""
+        width="112"
+        height="112"
+        loading="lazy"
+        class="size-28 rounded-xl bg-paper object-cover"
+      />
+    ) : (
+      <span
+        aria-hidden="true"
+        class={`${headingClass} flex size-28 items-center justify-center rounded-xl bg-paper text-3xl text-maroon`}>
+        {initials}
+      </span>
+    )
+  }
+  <h3 class={`${headingClass} mt-3 break-words text-sm sm:text-base`}>
+    {name}
+  </h3>
+  <p class="mt-1 text-sm text-maroon-link">{title}</p>
+  <p class="mb-2 mt-1 grow font-code text-xs text-ink-muted">{study}</p>
+  <SocialLinks name={name} socials={socials} />
+</li>

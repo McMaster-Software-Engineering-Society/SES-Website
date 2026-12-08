@@ -1,4 +1,6 @@
 ---
+teams: ["website", "merch"]
+leads: ["merch"]
 name: "Sachika Saxena"
 title: "VP Social Media, Merch Team, & Website Team"
 level: "3"

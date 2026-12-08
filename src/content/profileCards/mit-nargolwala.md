@@ -1,4 +1,5 @@
 ---
+teams: ["merch"]
 name: "Mit Nargolwala"
 title: "Merch Team"
 image: "/about/profile-photos/mit-nargolwala.jpg"

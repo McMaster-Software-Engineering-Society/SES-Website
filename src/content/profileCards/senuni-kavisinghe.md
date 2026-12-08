@@ -1,4 +1,5 @@
 ---
+teams: ["website"]
 name: "Senuni Kavisinghe"
 title: "VP Graphics & Website Team"
 level: "3"

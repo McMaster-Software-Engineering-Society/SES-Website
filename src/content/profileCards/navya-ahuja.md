@@ -1,4 +1,5 @@
 ---
+teams: ["year-reps"]
 name: "Navya Ahuja"
 title: "3rd Year Rep"
 level: "3"

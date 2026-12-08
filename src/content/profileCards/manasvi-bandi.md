@@ -1,4 +1,5 @@
 ---
+teams: ["events", "merch"]
 name: "Manasvi Bandi"
 title: "Merch Team and Events Team"
 level: "2"

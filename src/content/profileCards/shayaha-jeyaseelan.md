@@ -1,4 +1,5 @@
 ---
+teams: ["website"]
 name: "Shayaha Jeyaseelan"
 title: "Website Team"
 level: "3"

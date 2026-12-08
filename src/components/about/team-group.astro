@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { headingClass } from "@components/ui/styles";
+import MemberCard from "./member-card.astro";
+
+export interface Props {
+  name: string;
+  members: CollectionEntry<"profileCards">[];
+}
+
+const { name, members } = Astro.props;
+---
+
+<section>
+  <h3 class={`${headingClass} text-lg text-maroon`}>{name}</h3>
+  <ul class="mt-5 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+    {members.map((member) => <MemberCard member={member} />)}
+  </ul>
+</section>

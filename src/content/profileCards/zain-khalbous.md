@@ -1,4 +1,5 @@
 ---
+teams: ["merch"]
 name: "Zain Khalbous"
 title: "Merch Lead"
 image: "/about/profile-photos/zain-khalbous.jpg"

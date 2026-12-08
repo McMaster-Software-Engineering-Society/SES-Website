@@ -1,0 +1,17 @@
+---
+import { getCollection } from "astro:content";
+import CopySection from "@components/ui/copy-section.astro";
+import PageCard from "@components/ui/page-card.astro";
+import { groupByTeam } from "@utils/team";
+import TeamGroup from "./team-group.astro";
+
+const groups = groupByTeam(await getCollection("profileCards"));
+---
+
+<PageCard>
+  <CopySection copy="about-team">
+    <div class="flex flex-col gap-10">
+      {groups.map((group) => <TeamGroup {...group} />)}
+    </div>
+  </CopySection>
+</PageCard>
