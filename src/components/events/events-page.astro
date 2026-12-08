@@ -1,0 +1,11 @@
+---
+import { getSiteEvents } from "@utils/event-data";
+import EventsExplorer from "./events-explorer";
+
+const events = await getSiteEvents();
+const subscribeUrl = new URL("/events.ics", Astro.site)
+  .toString()
+  .replace(/^https?:/, "webcal:");
+---
+
+<EventsExplorer events={events} subscribeUrl={subscribeUrl} client:idle />
