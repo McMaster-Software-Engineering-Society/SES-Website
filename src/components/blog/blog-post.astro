@@ -1,8 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import PageCard from "@components/ui/page-card.astro";
 import PageHero from "@components/ui/page-hero.astro";
-import { linkClass, proseClass } from "@components/ui/styles";
+import { containerClass, linkClass, proseClass } from "@components/ui/styles";
 import { sharpCover, toBlogCard } from "@utils/blog-data";
 import { formatDay } from "@utils/dates";
 
@@ -21,8 +20,8 @@ const { Content } = await entry.render();
   description={`${post.author} · ${formatDay(post.date, { dateStyle: "long" })}`}
   image={cover}
 />
-<PageCard overlap>
-  <article class="mx-auto max-w-3xl">
+<div class={containerClass}>
+  <article class="mx-auto max-w-3xl py-12 sm:py-16">
     <p class="text-xl text-ink-muted">{post.snippet}</p>
     <ul class="mt-3 flex flex-wrap gap-x-4 font-code text-xs text-ink-muted">
       {
@@ -34,4 +33,4 @@ const { Content } = await entry.render();
     <div class={`${proseClass} prose-lg mt-6`}><Content /></div>
     <a href="/blog/" class={`${linkClass} mt-8`}>← Back to Blog</a>
   </article>
-</PageCard>
+</div>
