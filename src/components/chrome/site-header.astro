@@ -2,11 +2,16 @@
 import {
   bandClass,
   containerClass,
+  focusClass,
   pillClass,
   summaryClass,
 } from "@components/ui/styles";
+import { currentHeaderLink, isCurrent } from "data/navigation";
 import NavLinks from "./nav-links.astro";
 import Wordmark from "./wordmark.astro";
+
+const { pathname } = Astro.url;
+const current = currentHeaderLink(pathname);
 ---
 
 <header class={bandClass}>
@@ -26,4 +31,24 @@ import Wordmark from "./wordmark.astro";
       </nav>
     </details>
   </div>
+  {
+    current?.pages && (
+      <nav aria-label={current.label} class="border-t border-white/15">
+        <ul class={`${containerClass} flex gap-1 overflow-x-auto`}>
+          {current.pages.map((page) => (
+            <li class="shrink-0">
+              <a
+                href={page.href}
+                aria-current={
+                  isCurrent(page.href, pathname) ? "page" : undefined
+                }
+                class={`flex min-h-11 items-center border-b-2 border-transparent px-3 text-sm text-white/80 hover:text-gold aria-[current=page]:border-gold aria-[current=page]:font-bold aria-[current=page]:text-gold ${focusClass}`}>
+                {page.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
 </header>
