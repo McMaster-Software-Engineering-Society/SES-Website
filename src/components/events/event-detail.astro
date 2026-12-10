@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from "astro:content";
+import AddToCalendar from "@components/ui/add-to-calendar";
+import EventTag from "@components/ui/event-tag";
+import PageCard from "@components/ui/page-card.astro";
+import PageHero from "@components/ui/page-hero.astro";
+import { linkClass, proseClass } from "@components/ui/styles";
+import { toSiteEvent } from "@utils/event-data";
+import EventFacts from "./event-facts.astro";
+import ShareButton from "./share-button.astro";
+
+export interface Props {
+  entry: CollectionEntry<"events">;
+}
+
+const { entry } = Astro.props;
+const event = toSiteEvent(entry);
+const { Content } = await entry.render();
+---
+
+<PageHero title={event.title}>
+  <div slot="actions"><EventTag kind={event.kind} /></div>
+</PageHero>
+<PageCard overlap>
+  <div class="grid gap-8 lg:grid-cols-[1fr_24rem]">
+    <div>
+      <EventFacts event={event} mapsLink={entry.data.googleMapsLink} />
+      <div class="mt-6 flex flex-wrap gap-3">
+        <AddToCalendar event={event} />
+        <ShareButton />
+      </div>
+      <div class={`${proseClass} mt-8`}><Content /></div>
+    </div>
+    {
+      event.photo && (
+        <img
+          src={event.photo.src}
+          alt={event.photo.alt}
+          class="w-full rounded-xl object-cover"
+        />
+      )
+    }
+  </div>
+  <a href="/events/" class={`${linkClass} mt-8`}>← All events</a>
+</PageCard>

@@ -14,15 +14,17 @@
     "lint": "eslint .",
     "lint:fix": "eslint --fix src && pnpm format",
     "lint:strict": "eslint --max-warnings=0 src",
-    "typecheck": "tsc --noEmit --incremental false"
+    "typecheck": "astro check"
   },
   "dependencies": {
     "@astrojs/mdx": "^3.1.9",
     "@astrojs/react": "^3.6.2",
     "@astrojs/sitemap": "^3.2.1",
     "@astrojs/tailwind": "^5.1.2",
+    "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource-variable/bricolage-grotesque": "^5.0.6",
     "@fontsource-variable/inter": "^5.0.18",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@iconify-json/bx": "^1.1.10",
     "@iconify-json/simple-icons": "^1.1.102",
     "@iconify-json/uil": "^1.1.8",
@@ -47,6 +49,7 @@
     "tailwindcss-displaymodes": "^1.0.8"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@eslint/js": "^9.4.0",
     "@react-icons/all-files": "https://github.com/react-icons/react-icons/releases/download/v5.2.1/react-icons-all-files-5.2.1.tgz",
     "@typescript-eslint/parser": "^7.12.0",
@@ -55,6 +58,7 @@
     "eslint": "^9.4.0",
     "eslint-plugin-astro": "^1.2.0",
     "globals": "^15.4.0",
+    "typescript": "5.4.5",
     "typescript-eslint": "^7.12.0"
   }
 }

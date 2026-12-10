@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { focusClass, headingClass, linkClass } from "@components/ui/styles";
+import { formatDay, toDay } from "@utils/dates";
+import StartsIn from "./starts-in";
+
+export interface Props {
+  item: CollectionEntry<"conferences">["data"];
+}
+
+const { title, description, date, location, link, image } = Astro.props.item;
+const day = date && toDay(date);
+---
+
+<li class="flex min-w-0 flex-col gap-3 rounded-card border border-rule p-5">
+  <div class="flex items-center gap-4">
+    <img
+      src={image.src}
+      alt={image.alt}
+      loading="lazy"
+      class="size-14 shrink-0 rounded-xl bg-paper object-contain"
+    />
+    <div class="min-w-0 break-words">
+      <h3 class={`${headingClass} text-lg`}>{title}</h3>
+      <p class="font-code text-xs text-ink-muted">
+        {day && `${formatDay(day, { dateStyle: "medium" })} · `}{location}
+      </p>
+    </div>
+  </div>
+  <p class="grow text-sm text-ink-muted">{description}</p>
+  <div class="flex items-center justify-between gap-3">
+    <a
+      href={link}
+      target="_blank"
+      rel="noopener"
+      class={`${linkClass} ${focusClass}`}>Details →</a
+    >
+    {day && <StartsIn day={day} client:idle />}
+  </div>
+</li>

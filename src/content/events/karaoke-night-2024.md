@@ -1,4 +1,6 @@
 ---
+kind: "social"
+price: "Free"
 title: "Karaoke Night"
 startDateTime: "2024-04-03 21:00"
 location: "109 Emerson St, Hamilton"

@@ -1,4 +1,5 @@
 ---
+kind: "social"
 title: "Board Game Night"
 startDateTime: "2025-03-06 18:30"
 endDateTime: "2025-03-06 21:30"

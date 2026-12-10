@@ -1,4 +1,5 @@
 ---
+teams: ["year-reps"]
 name: "Sriha Kanthasamy"
 title: "2nd Year Rep"
 level: "2"

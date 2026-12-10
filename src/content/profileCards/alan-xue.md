@@ -1,4 +1,5 @@
 ---
+teams: ["events", "website"]
 name: "Alan Xue"
 title: "Website Team & Events Team"
 level: "2"

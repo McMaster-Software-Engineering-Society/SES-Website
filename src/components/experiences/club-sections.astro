@@ -1,0 +1,26 @@
+---
+import { getCollection } from "astro:content";
+import CardGrid from "@components/ui/card-grid.astro";
+import SectionBlock from "@components/ui/section-block.astro";
+import { clubSections } from "data/experiences";
+import ClubCard from "./club-card.astro";
+
+const sections = await Promise.all(
+  clubSections.map(async ({ title, collection }) => ({
+    title,
+    clubs: await getCollection(collection),
+  })),
+);
+---
+
+{
+  sections.map(({ title, clubs }) => (
+    <SectionBlock title={title}>
+      <CardGrid>
+        {clubs.map(({ data }) => (
+          <ClubCard club={data} />
+        ))}
+      </CardGrid>
+    </SectionBlock>
+  ))
+}

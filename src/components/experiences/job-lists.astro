@@ -1,0 +1,17 @@
+---
+import { getCollection } from "astro:content";
+import LinkRows from "@components/ui/link-rows";
+
+export interface Props {
+  collection: "internshipLists" | "newGradLists";
+}
+
+const lists = await getCollection(Astro.props.collection);
+const rows = lists.map(({ data }) => ({
+  href: data.link,
+  title: data.title,
+  detail: data.author,
+}));
+---
+
+<LinkRows rows={rows} />

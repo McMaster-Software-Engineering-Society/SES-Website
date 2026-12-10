@@ -1,0 +1,54 @@
+---
+import {
+  bandClass,
+  containerClass,
+  focusClass,
+  pillClass,
+  summaryClass,
+} from "@components/ui/styles";
+import { currentHeaderLink, isCurrent } from "data/navigation";
+import NavLinks from "./nav-links.astro";
+import Wordmark from "./wordmark.astro";
+
+const { pathname } = Astro.url;
+const current = currentHeaderLink(pathname);
+---
+
+<header class={`${bandClass} relative z-30 [view-transition-name:site-header]`}>
+  <div
+    class={`${containerClass} flex flex-wrap items-center justify-between gap-x-8 py-3 lg:justify-start`}>
+    <Wordmark />
+    <nav aria-label="Main" class="hidden lg:block">
+      <NavLinks class="flex gap-1" />
+    </nav>
+    <details class="group lg:hidden">
+      <summary class={`${pillClass.ghost} ${summaryClass}`}>
+        <span class="group-open:hidden">Menu</span>
+        <span class="hidden group-open:inline">Close</span>
+      </summary>
+      <nav aria-label="Main" class="absolute inset-x-0 z-20 bg-maroon-dark">
+        <NavLinks class={`${containerClass} flex flex-col items-start py-2`} />
+      </nav>
+    </details>
+  </div>
+  {
+    current?.pages && (
+      <nav aria-label={current.label} class="border-t border-white/15">
+        <ul class={`${containerClass} flex gap-1 overflow-x-auto`}>
+          {current.pages.map((page) => (
+            <li class="shrink-0">
+              <a
+                href={page.href}
+                aria-current={
+                  isCurrent(page.href, pathname) ? "page" : undefined
+                }
+                class={`flex min-h-11 items-center border-b-2 border-transparent px-3 text-sm text-white/80 hover:text-gold aria-[current=page]:border-gold aria-[current=page]:font-bold aria-[current=page]:text-gold ${focusClass}`}>
+                {page.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
+</header>

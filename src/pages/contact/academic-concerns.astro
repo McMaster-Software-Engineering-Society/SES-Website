@@ -1,0 +1,9 @@
+---
+import GoogleForm from "@components/contact/google-form";
+import CopyLayout from "@layouts/CopyLayout.astro";
+import { academicConcernsForm } from "data/forms";
+---
+
+<CopyLayout copy="academic-concerns">
+  <GoogleForm form={academicConcernsForm} client:visible />
+</CopyLayout>

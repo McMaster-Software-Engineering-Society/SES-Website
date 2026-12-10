@@ -1,4 +1,5 @@
 ---
+kind: "social"
 title: "Midnight Party"
 startDateTime: "2023-11-08 21:00"
 endDateTime: "2023-11-09 01:00"

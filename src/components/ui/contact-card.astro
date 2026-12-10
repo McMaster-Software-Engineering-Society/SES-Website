@@ -1,0 +1,38 @@
+---
+import {
+  email,
+  mailingAddress,
+  mcmasterGoogleMaps,
+  shortWebsite,
+} from "data/social-media";
+import { focusClass, headingClass } from "./styles";
+
+const lines = [
+  { href: mcmasterGoogleMaps, label: mailingAddress },
+  { href: "/", label: shortWebsite },
+  { href: `mailto:${email}`, label: email },
+];
+---
+
+<address
+  class="flex max-w-md flex-col gap-4 rounded-card bg-maroon p-6 not-italic text-white sm:p-8">
+  <p>
+    <span class={`${headingClass} block text-3xl`}>SES</span>
+    <span class="text-sm text-blush"
+      >McMaster University Software Engineering Society</span
+    >
+  </p>
+  <ul class="text-sm">
+    {
+      lines.map((line) => (
+        <li>
+          <a
+            href={line.href}
+            class={`flex min-h-11 items-center hover:text-gold hover:underline ${focusClass}`}>
+            {line.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</address>

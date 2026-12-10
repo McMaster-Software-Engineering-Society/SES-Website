@@ -1,0 +1,38 @@
+---
+import { getCollection } from "astro:content";
+import CardGrid from "@components/ui/card-grid.astro";
+import { focusClass, headingClass } from "@components/ui/styles";
+import { experienceLinks } from "data/experiences";
+
+const links = await Promise.all(
+  experienceLinks.map(async (link) => {
+    const lists = await Promise.all(
+      link.collections.map((name) => getCollection(name)),
+    );
+    return { ...link, count: lists.flat().length };
+  }),
+);
+---
+
+<CardGrid>
+  {
+    links.map(({ title, description, href, icon: Icon, count, unit }) => (
+      <li>
+        <a
+          href={href}
+          class={`group flex h-full flex-col gap-3 rounded-card border border-rule p-5 hover:border-maroon ${focusClass}`}>
+          <span class="flex size-11 items-center justify-center rounded-xl bg-paper text-maroon">
+            <Icon />
+          </span>
+          <span class={`${headingClass} text-lg group-hover:text-maroon-link`}>
+            {title} →
+          </span>
+          <span class="grow text-sm text-ink-muted">{description}</span>
+          <span class="font-code text-xs text-maroon-link">
+            {count} {unit}
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</CardGrid>

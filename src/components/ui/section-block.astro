@@ -1,0 +1,16 @@
+---
+import { headingClass } from "./styles";
+
+export interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<section class="mt-10 first:mt-0">
+  <h2 class={`${headingClass} mb-5 border-b-2 border-ink pb-3 text-2xl`}>
+    {title}
+  </h2>
+  <slot />
+</section>

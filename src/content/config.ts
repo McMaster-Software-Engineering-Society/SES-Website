@@ -1,5 +1,7 @@
 // 1. Import utilities from `astro:content`
 import { z, defineCollection } from "astro:content";
+import { eventKinds } from "data/events";
+import { teamIds } from "data/teams";
 
 // 2. Define your collection(s)
 const blogCollection = defineCollection({
@@ -23,6 +25,10 @@ const blogCollection = defineCollection({
 const eventCollection = defineCollection({
   schema: z.object({
     title: z.string(),
+    kind: z.enum(eventKinds),
+    price: z.string().optional(),
+    // A real photo from the event. `image` may be stock art.
+    photo: z.object({ src: z.string(), alt: z.string() }).optional(),
     startDateTime: z.string().transform((str) => new Date(str)),
     endDateTime: z
       .string()
@@ -85,6 +91,8 @@ const jobListCollection = defineCollection({
     title: z.string(),
     author: z.string(),
     link: z.string(),
+    // Shown on the home page.
+    featured: z.boolean().default(false),
   }),
 });
 
@@ -111,6 +119,8 @@ const profileCardCollection = defineCollection({
     description: z.string().optional(),
     program: z.string().optional(),
     image: z.string().optional(),
+    teams: z.array(z.enum(teamIds)).default([]),
+    leads: z.array(z.enum(teamIds)).default([]),
     socials: z
       .object({
         instagram: z.string().optional(),
@@ -124,6 +134,16 @@ const profileCardCollection = defineCollection({
   }),
 });
 
+// Page text that used to live in .mdx pages. The body is Markdown.
+const pageCopyCollection = defineCollection({
+  schema: z.object({
+    title: z.string(),
+    description: z.string().optional(),
+    // Shown at the end of the page, above its call to action.
+    closing: z.string().optional(),
+  }),
+});
+
 // 3. Export a single `collections` object to register your collection(s)
 //    This key should match your collection directory name in "src/content"
 export const collections = {
@@ -132,11 +152,12 @@ export const collections = {
   mcmasterHackathons: hackathonConferenceCollection,
   externalHackathons: hackathonConferenceCollection,
   conferences: hackathonConferenceCollection,
-  internshipsLists: jobListCollection,
+  internshipLists: jobListCollection,
   newGradLists: jobListCollection,
   pastSponsors: sponsorCollection,
   technicalTeams: clubTeamCollection,
   technicalClubs: clubTeamCollection,
   otherClubs: clubTeamCollection,
   profileCards: profileCardCollection,
+  pageCopy: pageCopyCollection,
 };

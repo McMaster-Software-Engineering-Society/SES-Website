@@ -1,0 +1,9 @@
+---
+import { fetchOutlines } from "@utils/past-outlines";
+import OutlineExplorer from "./outline-explorer";
+
+// PDFs must be named COURSE_CODE-Term-Year.pdf, e.g. SFWRENG_2C03-Fall-2024.pdf.
+const courses = fetchOutlines();
+---
+
+<OutlineExplorer courses={courses} client:visible />

@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { proseClass } from "./styles";
+
+export interface Props {
+  entry: CollectionEntry<"pageCopy">;
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+---
+
+{
+  entry.body.trim() && (
+    <div class={`${proseClass} mb-6`}>
+      <Content />
+    </div>
+  )
+}

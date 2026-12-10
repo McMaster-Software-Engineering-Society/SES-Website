@@ -1,4 +1,6 @@
 ---
+teams: ["website"]
+leads: ["website"]
 name: "Willie Pai"
 title: "VP External & Website Leader"
 level: "6"

@@ -11,6 +11,7 @@ import react from "@astrojs/react";
 export default defineConfig({
   site: "https://ses.eng.mcmaster.ca/",
   integrations: [tailwind(), mdx(), sitemap(), icon(), react()],
+  vite: { define: { __BUILT_AT__: JSON.stringify(new Date().toISOString()) } },
   markdown: {
     rehypePlugins: [
       [

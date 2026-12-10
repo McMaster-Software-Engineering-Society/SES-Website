@@ -4,7 +4,7 @@ title: "How to Copy Your Timetable to Google Calendar"
 snippet: "You might have noticed that there's a tool on Mosaic to add your class timetable to Outlook, but did you know that there's a secret tool to add your timetable to Google Calendar as well?"
 image:
   {
-    src: "https://images.unsplash.com/photo-1616530834117-9167fb0d8ebc?&fit=crop&w=430&h=240",
+    src: "https://images.unsplash.com/photo-1616530834117-9167fb0d8ebc?&fit=crop&w=2400&h=1340",
     alt: "Copying your timetable to Google Calendar",
   }
 publishDate: "2024-09-23"

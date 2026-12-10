@@ -1,4 +1,5 @@
 ---
+teams: ["events", "year-reps"]
 name: "Avi Saraiya"
 title: "3rd Year Rep & Events Team"
 level: "3"

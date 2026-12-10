@@ -1,0 +1,14 @@
+---
+import AboutHighlights from "@components/about/about-highlights.astro";
+import TeamSection from "@components/about/team-section.astro";
+import ContactSection from "@components/contact/contact-section.astro";
+import CopyLayout from "@layouts/CopyLayout.astro";
+---
+
+<CopyLayout copy="about">
+  <Fragment slot="after">
+    <AboutHighlights />
+    <TeamSection />
+    <ContactSection copy="about-contact" />
+  </Fragment>
+</CopyLayout>

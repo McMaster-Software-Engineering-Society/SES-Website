@@ -1,0 +1,22 @@
+---
+import { getEntry } from "astro:content";
+import CopyBody from "@components/ui/copy-body.astro";
+import { cardClass, containerClass, headingClass } from "@components/ui/styles";
+
+const entries = await Promise.all(
+  (["about-events", "about-resources"] as const).map((slug) =>
+    getEntry("pageCopy", slug),
+  ),
+);
+---
+
+<div class={`${containerClass} mt-7 grid gap-5 lg:grid-cols-2`}>
+  {
+    entries.map((entry) => (
+      <section class={`${cardClass} p-5 sm:p-8`}>
+        <h2 class={`${headingClass} mb-4 text-2xl`}>{entry.data.title}</h2>
+        <CopyBody entry={entry} />
+      </section>
+    ))
+  }
+</div>

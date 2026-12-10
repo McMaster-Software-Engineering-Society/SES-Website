@@ -1,4 +1,5 @@
 ---
+kind: "industry"
 title: "CAS Industry Night"
 startDateTime: "2023-10-25 17:00"
 endDateTime: "2023-10-25 20:00"

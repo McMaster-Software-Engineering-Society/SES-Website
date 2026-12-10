@@ -1,4 +1,5 @@
 ---
+teams: ["website"]
 name: "Anishka Patel"
 title: "VP Finance & Website Team"
 level: "2"

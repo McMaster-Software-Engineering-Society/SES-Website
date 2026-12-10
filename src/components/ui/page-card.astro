@@ -1,0 +1,16 @@
+---
+import { cardClass, containerClass } from "./styles";
+
+export interface Props {
+  // The first card on a page sits over the bottom of the maroon band.
+  overlap?: boolean;
+}
+
+const { overlap = false } = Astro.props;
+---
+
+<div class:list={[containerClass, overlap ? "relative -mt-16" : "mt-7"]}>
+  <div class={`${cardClass} p-5 shadow-xl sm:p-8`}>
+    <slot />
+  </div>
+</div>

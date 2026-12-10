@@ -1,4 +1,5 @@
 ---
+teams: ["merch"]
 name: "Nithya Majeti"
 title: "Merch Team"
 level: "2"

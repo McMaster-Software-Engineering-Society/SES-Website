@@ -1,4 +1,6 @@
 ---
+teams: ["year-reps"]
+leads: ["year-reps"]
 name: "Suzanne Abdullah"
 title: "VP Academic"
 level: "3"

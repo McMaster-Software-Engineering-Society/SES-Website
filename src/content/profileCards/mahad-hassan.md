@@ -1,4 +1,5 @@
 ---
+teams: ["website"]
 name: "Mahad Hassan"
 title: "Website Team"
 level: "3"

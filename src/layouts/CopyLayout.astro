@@ -1,0 +1,37 @@
+---
+import { getEntry, type CollectionEntry } from "astro:content";
+import CopyBody from "@components/ui/copy-body.astro";
+import PageCard from "@components/ui/page-card.astro";
+import PageHero from "@components/ui/page-hero.astro";
+import SiteLayout from "./SiteLayout.astro";
+import type { HeroImage } from "@components/ui/page-hero.astro";
+
+export interface Props {
+  copy: CollectionEntry<"pageCopy">["slug"];
+  image?: HeroImage;
+}
+
+// A page whose heading and text come from src/content/pageCopy.
+const entry = await getEntry("pageCopy", Astro.props.copy);
+const { title, description, closing } = entry.data;
+const hasClosing = closing || Astro.slots.has("closing");
+---
+
+<SiteLayout title={title}>
+  <PageHero title={title} description={description} image={Astro.props.image}>
+    <slot name="actions" slot="actions" />
+  </PageHero>
+  <PageCard overlap>
+    <CopyBody entry={entry} />
+    <slot />
+    {
+      hasClosing && (
+        <div class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-rule-soft pt-6">
+          {closing && <p class="text-ink-muted">{closing}</p>}
+          <slot name="closing" />
+        </div>
+      )
+    }
+  </PageCard>
+  <slot name="after" />
+</SiteLayout>

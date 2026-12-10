@@ -1,0 +1,16 @@
+---
+import { getCollection } from "astro:content";
+import CardGrid from "@components/ui/card-grid.astro";
+import { byDate } from "@utils/experiences";
+import EventOrgCard from "./event-org-card.astro";
+
+export interface Props {
+  collection: "mcmasterHackathons" | "externalHackathons" | "conferences";
+}
+
+const items = (await getCollection(Astro.props.collection)).sort(byDate);
+---
+
+<CardGrid>
+  {items.map(({ data }) => <EventOrgCard item={data} />)}
+</CardGrid>

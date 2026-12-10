@@ -1,4 +1,6 @@
 ---
+teams: ["events", "year-reps"]
+leads: ["events"]
 name: "Dhruv Chokshi"
 title: "VP Events & 3rd Year Rep"
 image: "/about/profile-photos/dhruv-chokshi.png"

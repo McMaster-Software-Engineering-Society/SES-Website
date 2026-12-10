@@ -1,4 +1,5 @@
 ---
+teams: ["events"]
 name: "Mohitkumar Gedela"
 title: "Events Team"
 level: "2"

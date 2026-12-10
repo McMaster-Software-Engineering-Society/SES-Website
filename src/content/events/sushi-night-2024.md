@@ -1,4 +1,5 @@
 ---
+kind: "social"
 title: "Sushi Night"
 startDateTime: "2024-03-14 19:00"
 location: "Sapporo Japanese and Thai Restaurant"

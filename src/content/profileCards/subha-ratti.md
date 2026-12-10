@@ -1,4 +1,5 @@
 ---
+teams: ["events", "year-reps"]
 name: "Subha Ratti"
 title: "2nd Year Rep & Events Team"
 level: "2"

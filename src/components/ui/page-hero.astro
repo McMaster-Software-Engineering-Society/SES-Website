@@ -1,0 +1,40 @@
+---
+import { bandClass, containerClass, headingClass } from "./styles";
+
+export type HeroImage = { src: string; alt: string };
+
+export interface Props {
+  title: string;
+  description?: string;
+  // A photo fills the band behind the title, which stays where it is.
+  image?: HeroImage;
+}
+
+const { title, description, image } = Astro.props;
+---
+
+<div
+  class:list={[
+    "relative pb-24 pt-8",
+    image ? "min-h-cinema bg-ink text-white" : bandClass,
+  ]}>
+  {
+    image && (
+      <>
+        <img
+          src={image.src}
+          alt={image.alt}
+          class="absolute inset-0 size-full object-cover"
+        />
+        <div class="absolute inset-0 bg-ink/60" />
+      </>
+    )
+  }
+  <div class={`${containerClass} relative`}>
+    <h1 class={`${headingClass} break-words text-hero`}>{title}</h1>
+    <div class="mt-4 flex flex-wrap items-end justify-between gap-6">
+      {description && <p class="max-w-2xl text-lg text-blush">{description}</p>}
+      <slot name="actions" />
+    </div>
+  </div>
+</div>

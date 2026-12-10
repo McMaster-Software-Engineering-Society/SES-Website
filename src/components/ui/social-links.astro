@@ -1,0 +1,61 @@
+---
+import { FaDiscord } from "@react-icons/all-files/fa/FaDiscord";
+import { FaFacebook } from "@react-icons/all-files/fa/FaFacebook";
+import { FaGithub } from "@react-icons/all-files/fa/FaGithub";
+import { FaInstagram } from "@react-icons/all-files/fa/FaInstagram";
+import { FaLinkedinIn } from "@react-icons/all-files/fa/FaLinkedinIn";
+import { FaYoutube } from "@react-icons/all-files/fa/FaYoutube";
+import { FaTiktok } from "@react-icons/all-files/fa6/FaTiktok";
+import { FaXTwitter } from "@react-icons/all-files/fa6/FaXTwitter";
+import { IoGlobeOutline } from "@react-icons/all-files/io5/IoGlobeOutline";
+import { IoMailOutline } from "@react-icons/all-files/io5/IoMailOutline";
+import { SiLinktree } from "@react-icons/all-files/si/SiLinktree";
+import { focusClass } from "./styles";
+
+const platforms = {
+  website: { label: "website", Icon: IoGlobeOutline },
+  instagram: { label: "Instagram", Icon: FaInstagram },
+  twitter: { label: "X", Icon: FaXTwitter },
+  github: { label: "GitHub", Icon: FaGithub },
+  linkedin: { label: "LinkedIn", Icon: FaLinkedinIn },
+  facebook: { label: "Facebook", Icon: FaFacebook },
+  youtube: { label: "YouTube", Icon: FaYoutube },
+  tiktok: { label: "TikTok", Icon: FaTiktok },
+  linktree: { label: "Linktree", Icon: SiLinktree },
+  discord: { label: "Discord", Icon: FaDiscord },
+  email: { label: "email", Icon: IoMailOutline },
+};
+
+type Platform = keyof typeof platforms;
+
+export interface Props {
+  name: string;
+  socials?: Partial<Record<Platform, string>>;
+  align?: "start" | "center";
+}
+
+const { name, socials = {}, align = "center" } = Astro.props;
+const links = (Object.keys(platforms) as Platform[]).flatMap((key) => {
+  const value = socials[key];
+  if (!value) return [];
+  const href = key === "email" ? `mailto:${value}` : value;
+  return [{ href, ...platforms[key] }];
+});
+---
+
+<ul class:list={["flex flex-wrap", align === "center" && "justify-center"]}>
+  {
+    links.map(({ href, label, Icon }) => (
+      <li>
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${name}'s ${label}`}
+          class={`flex size-11 items-center justify-center rounded-full text-ink-muted hover:bg-paper hover:text-maroon ${focusClass}`}>
+          <Icon />
+        </a>
+      </li>
+    ))
+  }
+</ul>

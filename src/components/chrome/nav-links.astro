@@ -1,0 +1,26 @@
+---
+import { focusClass } from "@components/ui/styles";
+import { currentHeaderLink, headerLinks } from "data/navigation";
+
+export interface Props {
+  class: string;
+}
+
+const { class: className } = Astro.props;
+const current = currentHeaderLink(Astro.url.pathname);
+---
+
+<ul class={className}>
+  {
+    headerLinks.map((link) => (
+      <li>
+        <a
+          href={link.href}
+          aria-current={link === current ? "page" : undefined}
+          class={`flex min-h-11 items-center border-b-2 border-transparent px-3 text-sm font-bold text-white hover:text-gold aria-[current=page]:border-gold aria-[current=page]:text-gold ${focusClass}`}>
+          {link.label}
+        </a>
+      </li>
+    ))
+  }
+</ul>
