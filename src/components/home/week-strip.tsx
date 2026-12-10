@@ -3,7 +3,7 @@ import { addDays, formatDay, startOfWeek } from "@utils/dates";
 import { eventsOn } from "@utils/events";
 import StripEvent from "./strip-event";
 
-type Props = { events: SiteEvent[]; today: string; nextSlug: string };
+type Props = { events: SiteEvent[]; today: string; nextSlug?: string };
 
 export default function WeekStrip({
   events,
