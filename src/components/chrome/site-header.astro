@@ -14,7 +14,7 @@ const { pathname } = Astro.url;
 const current = currentHeaderLink(pathname);
 ---
 
-<header class={bandClass}>
+<header class={`${bandClass} relative z-30 [view-transition-name:site-header]`}>
   <div
     class={`${containerClass} flex flex-wrap items-center justify-between gap-x-8 py-3 lg:justify-start`}>
     <Wordmark />

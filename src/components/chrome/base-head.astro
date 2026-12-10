@@ -45,5 +45,13 @@ const fullTitle = title ? `${title} | SES` : "McMaster SES";
       image: { alt: "McMaster SES Homepage Screenshot" },
     }}
   />
+  <style is:global>
+    /* Keep the old page up until the new one renders, then crossfade. */
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition {
+        navigation: auto;
+      }
+    }
+  </style>
   <slot />
 </head>
